@@ -1,15 +1,335 @@
-<div class="header">
-  <h1>その恋、過積載</h1>
-  <p>その恋、過積載とは、恋愛での”重さ”にフォーカスした、相性診断webアプリケーションです。<p>
-</div>
-<div class="middle">
-  <div class="middle-name">
-  <!-- でこる -->
-    <p>名前を入力<p>
-    <button type="button" name="name" value="value">button</button>
 
-  </div>
-</div>
-<div class="footer">
+<div class="music-app">
+  <header class="hero">
+    <p class="logo">OTO LINK</p>
+    <h1>今の好きから、<br>昔の好きへ。</h1>
+    <p class="hero-description">
+      あなたの好きな曲を選んでください。<br>
+      その好みにぴったりな懐かしい音楽を見つけます。
+    </p>
+  </header>
 
+  <main class="content">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MUSIC SELECTION</p>
+        <h2>好きな曲を選ぼう</h2>
+        <p class="sub-text">気になる曲を自由に選択してください</p>
+      </div>
+      <div class="selection-count">
+        <span id="selected-count">0</span>
+        <span>/ 30 曲</span>
+      </div>
+    </div>
+
+    <%= form_with url: recommendations_path, method: :get,
+                  local: true, id: "song-selection-form" do %>
+
+      <div class="song-grid">
+        <% @songs.each do |song| %>
+          <label class="song-card" for="song_<%= song.id %>">
+            <%= check_box_tag "song_ids[]", song.id, false,
+                  id: "song_#{song.id}",
+                  class: "song-checkbox" %>
+
+            <div class="card-content">
+              <span class="song-year"><%= song.release_year %></span>
+              <h3><%= song.title %></h3>
+              <p class="artist"><%= song.artist %></p>
+
+              <div class="tag-list">
+                <% song.tags.each do |tag| %>
+                  <span class="song-tag"><%= tag.name %></span>
+                <% end %>
+              </div>
+
+              <span class="check-mark">♫</span>
+            </div>
+          </label>
+        <% end %>
+      </div>
+
+      <div class="submit-area">
+        <p id="selection-message">まずは好きな曲を選んでみよう！</p>
+        <%= submit_tag "この曲でおすすめを見る →",
+              id: "recommend-button",
+              class: "recommend-button",
+              disabled: true %>
+      </div>
+    <% end %>
+  </main>
 </div>
+
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #fff8f3;
+    color: #554653;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  }
+
+ .music-app {
+   min-height: 100vh;
+   padding: 40px 20px 70px;
+
+   background:
+     linear-gradient(
+       rgba(255, 248, 243, 0.55),
+       rgba(255, 248, 243, 0.65)
+     ),
+     url("<%= asset_path('blue-night-sky.jpg') %>");
+
+   background-size: cover;
+   background-position: center;
+   background-repeat: no-repeat;
+   background-attachment: fixed;
+  }
+
+  .hero {
+    max-width: 900px;
+    margin: 0 auto 45px;
+    padding: 48px 24px;
+    text-align: center;
+    background: #ffffff;
+    border: 3px solid #ffe0eb;
+    border-radius: 32px;
+    box-shadow: 0 8px 0 #f8d6e3;
+  }
+
+  .logo {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 8px 20px;
+    color: #ffffff;
+    background: #f49ab8;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+  }
+
+  .hero h1 {
+    margin: 0 0 18px;
+    color: #e77fa5;
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 900;
+    line-height: 1.5;
+  }
+
+  .hero-description {
+    margin: 0;
+    color: #8d7b89;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .content {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    margin: 0 0 12px;
+    color: #765c78;
+    font-size: 27px;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  .selection-message {
+    margin: 0 0 25px;
+    color: #a18c9d;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .song-card {
+  position: relative;
+  display: block;
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+
+  box-shadow: 0 5px 18px rgba(190, 130, 160, 0.12);
+
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .song-card:hover {
+    transform: translateY(-4px);
+    border-color: #f4a8c2;
+  }
+
+  .song-card:has(input:checked) {
+    background: #fff0f5;
+    border-color: #f18caf;
+    box-shadow: 0 5px 0 #f7c8d9;
+  }
+
+  .song-card input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .song-card .release-year {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 11px;
+    color: #9875b8;
+    background: #f0eaff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .song-card .song-title {
+    margin: 0 0 6px;
+    color: #5e4b60;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .song-card .artist {
+    margin: 0 0 12px;
+    color: #a18c9d;
+    font-size: 13px;
+  }
+
+  .song-card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .song-card .tag {
+    padding: 4px 9px;
+    color: #6d9d8d;
+    background: #e9f8f1;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+
+  .song-card .check-mark {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    color: #ffffff;
+    background: #f3a0bd;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 900;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: 0.2s;
+  }
+
+  .song-card:has(input:checked) .check-mark {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  #selected-count {
+    color: #e77fa5;
+    font-weight: 900;
+    font-size: 20px;
+  }
+
+  #recommend-button {
+    display: block;
+    width: min(100%, 420px);
+    margin: 38px auto 0;
+    padding: 17px 24px;
+    color: #ffffff;
+    background: #f18caf;
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 6px 0 #d96f98;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  #recommend-button:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #d96f98;
+  }
+
+  #recommend-button:disabled {
+    color: #ffffff;
+    background: #d9cbd4;
+    box-shadow: 0 6px 0 #c6b6c1;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 600px) {
+    .music-app {
+      padding: 24px 14px 50px;
+    }
+
+    .hero {
+      padding: 36px 18px;
+      border-radius: 24px;
+    }
+
+    .section-title {
+      font-size: 23px;
+    }
+
+    .song-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const checkboxes = document.querySelectorAll(".song-checkbox");
+    const count = document.getElementById("selected-count");
+    const button = document.getElementById("recommend-button");
+    const message = document.getElementById("selection-message");
+
+    function updateSelection() {
+      const selected = document.querySelectorAll(
+        ".song-checkbox:checked"
+      ).length;
+
+      count.textContent = selected;
+      button.disabled = selected === 0;
+
+      message.textContent = selected === 0
+        ? "まずは好きな曲を選んでみよう！"
+        : selected + "曲選択中！この曲でおすすめを探そう";
+    }
+
+    checkboxes.forEach(function (checkbox) {
+      checkbox.addEventListener("change", updateSelection);
+    });
+
+    updateSelection();
+  });
+</script>
