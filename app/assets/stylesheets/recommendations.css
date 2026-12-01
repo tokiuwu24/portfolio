@@ -1,0 +1,249 @@
+
+/* おすすめページ全体 */
+.recommendations-page {
+  background:
+    linear-gradient(
+      rgba(215, 237, 255, 0.45),
+      rgba(225, 240, 255, 0.58)
+    ),
+    url("/assets/blue-night-sky-c2b38f87.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #554653;
+  min-height: 100vh;
+  padding: 45px 20px;
+}
+
+.recommendations-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+/* ヘッダー */
+.recommendations-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.recommendations-logo {
+  color: #ffffff;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+.recommendations-header h1 {
+  font-size: 32px;
+  color: #ffffff;
+  margin: 15px 0;
+}
+
+.recommendations-header > p:last-child {
+  color: #ffffff;
+}
+
+/* 選択した曲・おすすめエリア */
+.selected-songs-section,
+.recommendations-section {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 25px;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(180, 130, 160, 0.12);
+}
+
+.selected-songs-section {
+  background: rgba(255, 255, 255, 0.88);
+  margin-bottom: 30px;
+}
+
+.selected-songs-section h2,
+.recommendations-section h2 {
+  color: #bd7298;
+}
+
+.selected-songs-section h2 {
+  font-size: 21px;
+}
+
+.recommendations-section h2 {
+  font-size: 23px;
+}
+
+.selected-count,
+.recommendations-description,
+.recommendations-count {
+  color: #927d8d;
+}
+
+.recommendations-description {
+  margin-bottom: 22px;
+}
+
+.selected-song-card {
+  background: #fff5fa;
+  padding: 15px 18px;
+  margin: 10px 0;
+  border-radius: 16px;
+}
+
+.song-detail {
+  color: #927d8d;
+  margin: 5px 0 0;
+}
+
+/* おすすめ曲カード */
+.recommendation-card {
+  background: linear-gradient(135deg, #fff5fa, #f5f0ff);
+  padding: 20px;
+  margin: 14px 0;
+  border-radius: 20px;
+  border: 1px solid #f2dce9;
+}
+
+.recommendation-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recommendation-number {
+  background: #edc3d8;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.recommendation-title {
+  font-size: 18px;
+}
+
+.matching-tags-label {
+  font-size: 13px;
+  color: #927d8d;
+  margin: 14px 0 8px;
+}
+
+.matching-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.matching-tag {
+  background: #f4dce9;
+  color: #a65f86;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.youtube-link-wrapper {
+  margin: 15px 0 0;
+}
+
+.youtube-link {
+  color: #bd7298;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.youtube-link:hover {
+  text-decoration: underline;
+}
+
+.no-recommendations {
+  color: #927d8d;
+}
+
+/* 曲を選び直すボタン */
+.back-to-selection {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.back-button {
+  display: inline-block;
+  background: #e9a9c8;
+  color: white;
+  padding: 15px 35px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(200, 130, 165, 0.2);
+}
+
+.back-button:hover {
+  background: #d98db4;
+}
+
+/* フッター */
+.recommendations-footer {
+  text-align: center;
+  color: #ffffff;
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+
+/* スマホ対応 */
+@media screen and (max-width: 600px) {
+  .recommendations-page {
+    padding: 25px 12px;
+    background-attachment: scroll;
+  }
+
+  .recommendations-container {
+    width: 100%;
+  }
+
+  .recommendations-header {
+    margin-bottom: 25px;
+  }
+
+  .recommendations-header h1 {
+    font-size: 25px;
+  }
+
+  .recommendations-header > p:last-child {
+    font-size: 13px;
+  }
+
+  .selected-songs-section,
+  .recommendations-section {
+    padding: 18px 15px;
+    border-radius: 20px;
+  }
+
+  .selected-songs-section h2,
+  .recommendations-section h2 {
+    font-size: 19px;
+  }
+
+  .recommendation-card {
+    padding: 15px;
+    margin: 12px 0;
+  }
+
+  .recommendation-title {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .song-detail {
+    font-size: 13px;
+  }
+
+  .matching-tag {
+    padding: 6px 10px;
+  }
+
+  .back-button {
+    padding: 13px 28px;
+  }
+}

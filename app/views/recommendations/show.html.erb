@@ -1,62 +1,33 @@
 
+<% content_for :head do %>
+  <%= stylesheet_link_tag "recommendations" %>
+<% end %>
 
 <%
   selected_tag_ids = @selected_songs.flat_map { |song| song.tags.pluck(:id) }.uniq
 %>
 
-<div style="
-  background:
-  linear-gradient(
-    rgba(215, 237, 255, 0.45),
-    rgba(225, 240, 255, 0.58)
-  ),
-  url('<%= asset_path("blue-night-sky.jpg") %>');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  color: #554653;
-  min-height: 100vh;
-  padding: 45px 20px;
-">
-  <div style="max-width: 850px; margin: auto;">
+<div class="recommendations-page">
+  <div class="recommendations-container">
 
-    <header style="text-align:center; margin-bottom:40px;">
-      <p style="color:#FFFFFF; letter-spacing:5px; font-weight:bold;">
-        OTO LINK ♫
-      </p>
-      <h1 style="font-size:32px; color:#FFFFFF; margin:15px 0;">
-        あなたへのおすすめ
-      </h1>
-      <p style="color:#FFFFFF;">
-        今の好きから、懐かしいお気に入りを見つけよう。
-      </p>
+    <header class="recommendations-header">
+      <p class="recommendations-logo">OTO LINK ♫</p>
+      <h1>あなたへのおすすめ</h1>
+      <p>今の好きから、懐かしいお気に入りを見つけよう。</p>
     </header>
 
-    <section style="
-      background:rgba(255,255,255,0.88);
-      padding:25px;
-      border-radius:24px;
-      margin-bottom:30px;
-      box-shadow:0 8px 25px rgba(180,130,160,0.12);
-    ">
-      <h2 style="color:#bd7298; font-size:21px;">
-        ♡ あなたが選んだ曲
-      </h2>
+    <section class="selected-songs-section">
+      <h2>♡ あなたが選んだ曲</h2>
 
       <% if @selected_songs.any? %>
-        <p style="color:#927d8d;">
+        <p class="selected-count">
           <%= @selected_songs.count %>曲選択しました！
         </p>
 
         <% @selected_songs.each do |song| %>
-          <div style="
-            background:#fff5fa;
-            padding:15px 18px;
-            margin:10px 0;
-            border-radius:16px;
-          ">
+          <div class="selected-song-card">
             <strong><%= song.title %></strong>
-            <p style="color:#927d8d; margin:5px 0 0;">
+            <p class="song-detail">
               <%= song.artist %>（<%= song.release_year %>年）
             </p>
           </div>
@@ -66,115 +37,68 @@
       <% end %>
     </section>
 
-    <section style="
-      background:rgba(255,255,255,0.9);
-      padding:25px;
-      border-radius:24px;
-      box-shadow:0 8px 25px rgba(180,130,160,0.12);
-    ">
-      <h2 style="color:#bd7298; font-size:23px;">
-        ♫ あなたにぴったりの懐かしの曲
-      </h2>
-      <p style="color:#927d8d; margin-bottom:22px;">
+    <section class="recommendations-section">
+      <h2>♫ あなたにぴったりの懐かしの曲</h2>
+      <p class="recommendations-description">
         選んだ曲との共通タグから見つけたおすすめだよ！
       </p>
 
       <% if @recommendations.any? %>
-        <p style="color:#927d8d;">
+        <p class="recommendations-count">
           <%= @recommendations.count %>曲見つかったよ！
         </p>
 
         <% @recommendations.each_with_index do |song, index| %>
           <% matching_tags = song.tags.select { |tag| selected_tag_ids.include?(tag.id) } %>
 
-          <div style="
-            background:linear-gradient(135deg,#fff5fa,#f5f0ff);
-            padding:20px;
-            margin:14px 0;
-            border-radius:20px;
-            border:1px solid #f2dce9;
-          ">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <span style="
-                background:#edc3d8;
-                color:#fff;
-                width:34px;
-                height:34px;
-                border-radius:50%;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                font-weight:bold;
-                flex-shrink:0;
-              ">
+          <div class="recommendation-card">
+            <div class="recommendation-song">
+              <span class="recommendation-number">
                 <%= index + 1 %>
               </span>
 
-              <div>
-                <strong style="font-size:18px;">
+              <div class="recommendation-song-info">
+                <strong class="recommendation-title">
                   <%= song.title %>
                 </strong>
-                <p style="color:#927d8d; margin:5px 0;">
+                <p class="song-detail">
                   <%= song.artist %>（<%= song.release_year %>年）
                 </p>
               </div>
             </div>
 
-            <p style="font-size:13px; color:#927d8d; margin:14px 0 8px;">
-              あなたとの共通タグ
-            </p>
+            <p class="matching-tags-label">あなたとの共通タグ</p>
 
-            <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            <div class="matching-tags">
               <% matching_tags.each do |tag| %>
-                <span style="
-                  background:#f4dce9;
-                  color:#a65f86;
-                  padding:6px 12px;
-                  border-radius:20px;
-                  font-size:12px;
-                ">
+                <span class="matching-tag">
                   ♡ <%= tag.name %>
                 </span>
               <% end %>
             </div>
 
-            <p style="margin:15px 0 0;">
+            <p class="youtube-link-wrapper">
               <%= link_to "▶ YouTubeで聴いてみる", song.youtube_url,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                style: "color:#bd7298; font-weight:bold; text-decoration:none;" %>
+                class: "youtube-link" %>
             </p>
           </div>
         <% end %>
 
       <% else %>
-        <p style="color:#927d8d;">
+        <p class="no-recommendations">
           おすすめできる曲がまだ見つからなかったよ。
           別の曲を選んで試してみてね！
         </p>
       <% end %>
     </section>
 
-    <div style="text-align:center; margin-top:30px;">
-      <%= link_to "♡ 曲を選び直す", root_path,
-        style: "
-          display:inline-block;
-          background:#e9a9c8;
-          color:white;
-          padding:15px 35px;
-          border-radius:30px;
-          text-decoration:none;
-          font-weight:bold;
-          box-shadow:0 5px 15px rgba(200,130,165,0.2);
-        " %>
+    <div class="back-to-selection">
+      <%= link_to "♡ 曲を選び直す", root_path, class: "back-button" %>
     </div>
 
-    <p style="
-      text-align:center;
-      color:#FFFFFF;
-      font-size:12px;
-      margin-top:35px;
-    ">
+    <p class="recommendations-footer">
       OTO LINK ♫ 今の好きから、昔の好きへ。
     </p>
 
