@@ -247,3 +247,32 @@
     padding: 13px 28px;
   }
 }
+
+/* もう一度おすすめボタン */
+.shuffle-recommendations {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.shuffle-button {
+  display: inline-block;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #a8d8f0, #c5b5ed);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(150, 170, 220, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shuffle-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(150, 170, 220, 0.4);
+}
+
+.shuffle-button:active {
+  transform: translateY(0);
+}

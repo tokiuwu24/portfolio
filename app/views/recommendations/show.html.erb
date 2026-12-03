@@ -94,8 +94,26 @@
       <% end %>
     </section>
 
+        <% if @recommendations.any? %>
+      <div class="shuffle-recommendations">
+        <%= form_with url: recommendations_path, method: :get, local: true do %>
+          <% @selected_songs.each do |song| %>
+            <%= hidden_field_tag "song_ids[]", song.id %>
+          <% end %>
+
+          <% @recommendations.each do |song| %>
+            <%= hidden_field_tag "exclude_ids[]", song.id %>
+          <% end %>
+
+          <%= button_tag "🔄 もう一度おすすめ！",
+            type: "submit",
+            class: "shuffle-button" %>
+        <% end %>
+      </div>
+    <% end %>
+
     <div class="back-to-selection">
-      <%= link_to "♡ 曲を選び直す", root_path, class: "back-button" %>
+      <%= link_to "♪ 曲を選び直す", root_path, class: "back-button" %>
     </div>
 
     <p class="recommendations-footer">
