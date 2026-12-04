@@ -16,7 +16,7 @@
       # おすすめ候補を取得
       candidates = Song.joins(:tags)
                        .where(tags: { id: tag_ids })
-                       .where(release_year: 1980..2014)
+                       .where(release_year: 1970..2014)
                        .where.not(id: selected_ids)
                        .select("songs.*, COUNT(tags.id) AS matching_tags_count")
                        .group("songs.id")
