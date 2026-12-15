@@ -9,6 +9,17 @@
     </p>
   </header>
 
+  <div class="user-menu">
+  <% if authenticated? %>
+    <span><%= Current.user.email_address %></span>
+
+    <%= button_to "ログアウト",
+        session_path,
+        method: :delete,
+        class: "logout-button" %>
+  <% end %>
+</div>
+
   <main class="content">
     <div class="section-heading">
       <div>

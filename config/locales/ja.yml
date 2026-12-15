@@ -1,0 +1,23 @@
+ja:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            email_address:
+              taken: "はすでに使用されています"
+              blank: "を入力してください"
+            password:
+              blank: "を入力してください"
+              too_short: "は%{count}文字以上で入力してください"
+            password_confirmation:
+              confirmation: "が一致しません"
+
+    attributes:
+      user:
+        email_address: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード（確認）"
+
+  errors:
+    format: "%{attribute}%{message}"
