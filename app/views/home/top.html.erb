@@ -2,102 +2,30 @@
 <div class="music-app">
   <header class="hero">
     <p class="logo">OTO LINK</p>
+
     <h1>今の好きから、<br>昔の好きへ。</h1>
+
     <p class="hero-description">
-      あなたの好きな曲を選んでください。<br>
-      その好みにぴったりな懐かしい音楽を見つけます。
+      あなたの好きな曲から、懐かしい音楽を見つけよう。
     </p>
   </header>
 
-  <div class="user-menu">
-  <% if authenticated? %>
-    <span><%= Current.user.email_address %></span>
-
-    <%= button_to "ログアウト",
-        session_path,
-        method: :delete,
-        class: "logout-button" %>
-  <% end %>
-</div>
-
   <main class="content">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">MUSIC SELECTION</p>
-        <h2>好きな曲を選ぼう</h2>
-        <p class="sub-text">気になる曲を自由に選択してください</p>
-      </div>
-      <div class="selection-count">
-        <span id="selected-count">0</span>
-        <span>/ 30 曲</span>
-      </div>
+    <div class="submit-area">
+      <%= link_to "ゲストとして始める", guest_path, class: "recommend-button" %>
+
+      <% if authenticated? %>
+        <div class="user-menu">
+          <span><%= Current.user.email_address %></span>
+          <%= button_to "ログアウト", session_path, method: :delete, class: "logout-button" %>
+        </div>
+      <% else %>
+        <p class="auth-link">
+          <%= link_to "ログイン", new_session_path %>
+          /
+          <%= link_to "新規会員登録", new_registration_path %>
+        </p>
+      <% end %>
     </div>
-
-    <%= form_with url: recommendations_path, method: :get,
-                  local: true, id: "song-selection-form" do %>
-
-      <div class="song-grid">
-        <% @songs.each do |song| %>
-          <label class="song-card" for="song_<%= song.id %>">
-            <%= check_box_tag "song_ids[]", song.id, false,
-                  id: "song_#{song.id}",
-                  class: "song-checkbox" %>
-
-            <div class="card-content">
-              <span class="song-year"><%= song.release_year %></span>
-              <h3><%= song.title %></h3>
-              <p class="artist"><%= song.artist %></p>
-
-              <div class="tag-list">
-                <% song.tags.each do |tag| %>
-                  <span class="song-tag"><%= tag.name %></span>
-                <% end %>
-              </div>
-
-              <span class="check-mark">♫</span>
-            </div>
-          </label>
-        <% end %>
-      </div>
-
-      <div class="submit-area">
-        <p id="selection-message">まずは好きな曲を選んでみよう！</p>
-        <%= submit_tag "この曲でおすすめを見る →",
-              id: "recommend-button",
-              class: "recommend-button",
-              disabled: true %>
-      </div>
-    <% end %>
   </main>
 </div>
-
-
-
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const checkboxes = document.querySelectorAll(".song-checkbox");
-    const count = document.getElementById("selected-count");
-    const button = document.getElementById("recommend-button");
-    const message = document.getElementById("selection-message");
-
-    function updateSelection() {
-      const selected = document.querySelectorAll(
-        ".song-checkbox:checked"
-      ).length;
-
-      count.textContent = selected;
-      button.disabled = selected === 0;
-
-      message.textContent = selected === 0
-        ? "まずは好きな曲を選んでみよう！"
-        : selected + "曲選択中！この曲でおすすめを探そう";
-    }
-
-    checkboxes.forEach(function (checkbox) {
-      checkbox.addEventListener("change", updateSelection);
-    });
-
-    updateSelection();
-  });
-</script>

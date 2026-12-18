@@ -1,4 +1,5 @@
 ﻿class RecommendationsController < ApplicationController
+  allow_unauthenticated_access
   def show
     # 選択された曲を取得
     selected_ids = Array(params[:song_ids]).reject(&:blank?)

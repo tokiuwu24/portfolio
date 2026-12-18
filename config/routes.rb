@@ -4,7 +4,10 @@ Rails.application.routes.draw do
   post "registrations", to: "registrations#create", as: :registrations
   resource :session
   resources :passwords, param: :token
+
   root "home#top"
+
+  get "guest", to: "home#guest", as: :guest
 
   get "recommendations", to: "recommendations#show",
                          as: :recommendations
