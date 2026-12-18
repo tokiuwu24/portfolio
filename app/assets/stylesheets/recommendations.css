@@ -276,3 +276,49 @@
 .shuffle-button:active {
   transform: translateY(0);
 }
+
+/* お気に入りボタン */
+.favorite-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f0a9c9, #d98db4);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(200, 130, 165, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.favorite-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(200, 130, 165, 0.35);
+}
+
+.favorite-button:active {
+  transform: translateY(0);
+}
+
+/* お気に入りボタンの配置 */
+.favorite-action {
+  text-align: right;
+}
+
+/* ログイン案内 */
+.favorite-login-message {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.favorite-login-message a {
+  color: #bd7298;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.favorite-login-message a:hover {
+  text-decoration: underline;
+}

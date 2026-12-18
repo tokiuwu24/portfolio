@@ -75,11 +75,13 @@
 
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("turbo:load", function () {
     const checkboxes = document.querySelectorAll(".song-checkbox");
     const count = document.getElementById("selected-count");
     const button = document.getElementById("recommend-button");
     const message = document.getElementById("selection-message");
+
+    if (!checkboxes.length || !count || !button || !message) return;
 
     function updateSelection() {
       const selected = document.querySelectorAll(

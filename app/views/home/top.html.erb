@@ -1,4 +1,3 @@
-
 <div class="music-app">
   <header class="hero">
     <p class="logo">OTO LINK</p>
@@ -12,20 +11,37 @@
 
   <main class="content">
     <div class="submit-area">
-      <%= link_to "ゲストとして始める", guest_path, class: "recommend-button" %>
 
       <% if authenticated? %>
+        <%= link_to "曲を選んでおすすめを見る",
+          guest_path,
+          class: "recommend-button" %>
+
         <div class="user-menu">
           <span><%= Current.user.email_address %></span>
-          <%= button_to "ログアウト", session_path, method: :delete, class: "logout-button" %>
+
+          <%= link_to "♥ お気に入り",
+            favorites_path,
+            class: "favorites-link" %>
+
+          <%= button_to "ログアウト",
+            session_path,
+            method: :delete,
+            class: "logout-button" %>
         </div>
+
       <% else %>
+        <%= link_to "ゲストとして始める",
+          guest_path,
+          class: "recommend-button" %>
+
         <p class="auth-link">
           <%= link_to "ログイン", new_session_path %>
           /
           <%= link_to "新規会員登録", new_registration_path %>
         </p>
       <% end %>
+
     </div>
   </main>
 </div>

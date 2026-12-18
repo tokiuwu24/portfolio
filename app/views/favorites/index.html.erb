@@ -1,0 +1,85 @@
+
+<% content_for :head do %>
+  <%= stylesheet_link_tag "recommendations" %>
+<% end %>
+
+<div class="recommendations-page">
+  <div class="recommendations-container">
+
+    <header class="recommendations-header">
+      <p class="recommendations-logo">OTO LINK ♫</p>
+      <h1>お気に入りの曲</h1>
+      <p>あなたのお気に入りを集めました。</p>
+    </header>
+
+    <section class="recommendations-section">
+      <% if @favorites.any? %>
+        <p class="recommendations-count">
+          <%= @favorites.count %>曲登録中！
+        </p>
+
+        <% @favorites.each_with_index do |favorite, index| %>
+          <% song = favorite.song %>
+
+          <div class="recommendation-card">
+            <div class="recommendation-song">
+              <span class="recommendation-number">
+                <%= index + 1 %>
+              </span>
+
+              <div class="recommendation-song-info">
+                <strong class="recommendation-title">
+                  <%= song.title %>
+                </strong>
+
+                <p class="song-detail">
+                  <%= song.artist %>（<%= song.release_year %>年）
+                </p>
+              </div>
+            </div>
+
+            <div class="matching-tags">
+              <% song.tags.each do |tag| %>
+                <span class="matching-tag">
+                  ♡ <%= tag.name %>
+                </span>
+              <% end %>
+            </div>
+
+            <p class="youtube-link-wrapper">
+              <%= link_to "▶ YouTubeで聴いてみる",
+                song.youtube_url,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                class: "youtube-link" %>
+            </p>
+
+            <div class="favorite-action">
+              <%= button_to "♥ お気に入り解除",
+                favorite_path(favorite),
+                method: :delete,
+                class: "favorite-button" %>
+            </div>
+          </div>
+        <% end %>
+
+      <% else %>
+        <p class="no-recommendations">
+          まだお気に入りの曲がありません。
+          おすすめからお気に入りを見つけてみよう！
+        </p>
+      <% end %>
+    </section>
+
+    <div class="back-to-selection">
+      <%= link_to "♪ トップページに戻る",
+        root_path,
+        class: "back-button" %>
+    </div>
+
+    <p class="recommendations-footer">
+      OTO LINK ♫ 今の好きから、昔の好きへ。
+    </p>
+
+  </div>
+</div>

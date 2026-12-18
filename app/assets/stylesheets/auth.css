@@ -170,3 +170,17 @@ body:has(.auth-container) {
 .user-menu form {
   margin: 0;
 }
+
+/* 認証画面のリンクを見やすくする */
+.auth-card a {
+  color: #527bb8 !important;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: rgba(82, 123, 184, 0.4);
+  text-underline-offset: 4px;
+}
+
+.auth-card a:hover {
+  color: #bd7298 !important;
+  text-decoration-color: #bd7298;
+}

@@ -1,4 +1,3 @@
-
 <% content_for :head do %>
   <%= stylesheet_link_tag "recommendations" %>
 <% end %>
@@ -52,6 +51,7 @@
           <% matching_tags = song.tags.select { |tag| selected_tag_ids.include?(tag.id) } %>
 
           <div class="recommendation-card">
+
             <div class="recommendation-song">
               <span class="recommendation-number">
                 <%= index + 1 %>
@@ -78,11 +78,43 @@
             </div>
 
             <p class="youtube-link-wrapper">
-              <%= link_to "▶ YouTubeで聴いてみる", song.youtube_url,
+              <%= link_to "▶ YouTubeで聴いてみる",
+                song.youtube_url,
                 target: "_blank",
                 rel: "noopener noreferrer",
                 class: "youtube-link" %>
             </p>
+
+            <% if authenticated? %>
+              <% favorite = Current.user.favorites.find_by(song: song) %>
+
+              <% if favorite %>
+                <%= button_to "♥ お気に入り解除",
+                  favorite_path(favorite),
+                  method: :delete,
+                  params: {
+                    song_ids: @selected_songs.map(&:id),
+                    recommendation_ids: @recommendations.map(&:id)
+                  },
+                  class: "favorite-button" %>
+              <% else %>
+                <%= button_to "♡ お気に入り",
+                  favorites_path,
+                  method: :post,
+                  params: {
+                    song_id: song.id,
+                    song_ids: @selected_songs.map(&:id),
+                    recommendation_ids: @recommendations.map(&:id)
+                  },
+                  class: "favorite-button" %>
+              <% end %>
+            <% else %>
+              <p class="favorite-login-message">
+                <%= link_to "ログインするとお気に入りに登録できます",
+                  new_session_path %>
+              </p>
+            <% end %>
+
           </div>
         <% end %>
 
@@ -94,7 +126,7 @@
       <% end %>
     </section>
 
-        <% if @recommendations.any? %>
+    <% if @recommendations.any? %>
       <div class="shuffle-recommendations">
         <%= form_with url: recommendations_path, method: :get, local: true do %>
           <% @selected_songs.each do |song| %>
@@ -113,7 +145,9 @@
     <% end %>
 
     <div class="back-to-selection">
-      <%= link_to "♪ 曲を選び直す", root_path, class: "back-button" %>
+      <%= link_to "♪ 曲を選び直す",
+        root_path,
+        class: "back-button" %>
     </div>
 
     <p class="recommendations-footer">
