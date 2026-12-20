@@ -8,7 +8,11 @@ services:
       - postgres_data:/var/lib/postgresql
 
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      RAILS_ENV: development
     command: bundle exec rails s -p 3000 -b '0.0.0.0'
     volumes:
       - .:/rails
