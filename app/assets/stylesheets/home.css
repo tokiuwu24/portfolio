@@ -349,3 +349,21 @@
   background: #d98db4;
   transform: translateY(-2px);
 }
+
+.site-footer {
+  text-align: center;
+  padding: 20px;
+}
+
+.github-link {
+  color: #ffffff;
+  font-size: 14px;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.github-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
