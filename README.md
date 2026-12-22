@@ -16,7 +16,7 @@ OTO LINKは、好きなJ-POPの楽曲を選択すると、その好みに合っ�
 
 
 
-\- 公開URL：https://oto-link.onrender.com
+\- 公開URL：https://oto-link.onrender.com  ※renderの無料公開をつかっているので１５分利用者がいない場合スリープします。スリープ状態の場合、１分まっていただけると動きます。
 
 \- GitHub：https://github.com/tokiuwu24/portfolio
 
